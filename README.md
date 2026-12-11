@@ -99,3 +99,4 @@ flowchart TD
     B -->|OS / Service / Permissions| K[Inspect Service & Logs: systemctl / journalctl / Get-WinEvent]
     K -->|Service Config / Exec| L[Fix Dependencies, Ownership & Permissions: sc.exe / chmod / icacls]
     D & F & G & I & J & L --> M[Verify Fix, Capture Evidence & Document RCA]
+
