@@ -29,8 +29,6 @@
    - **Finding:** Multiple non-essential consumer and utility applications (`BlueStacksServices`, `Power Automate Desktop`, `XBOX`, `IDMan`, `WhatsApp`, `Microsoft Teams`, `OneDrive`) were enabled at startup. Resource Monitor confirmed `75%` physical memory usage with `0 Hard Faults/sec` and healthy disk activity (`7 MB/sec` Disk I/O, `2%` Highest Active Time), ruling out SSD failure or severe RAM exhaustion.
    - *Evidence:* 
 
-![ticket-001-startup-apps](../assets/screenshots/ticket-001-startup-apps.png) and 
-
 ![ticket-001-resource-monitor](../assets/screenshots/ticket-001-resource-monitor.png)
 3. **Hypothesis 2 — Underlying OS or Driver Faults:**
    - **Test / Tool Used:** Filtered **Event Viewer → Windows Logs → System** for `Critical` and `Error` events and inspected **Device Manager**.
