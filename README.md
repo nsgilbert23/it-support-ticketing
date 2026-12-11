@@ -71,3 +71,12 @@ it-support-ticketing/
 │   └── ticket-template.md                         # Standardized ITIL-aligned RCA ticket template
 └── assets/
     └── screenshots/                               # Cropped terminal & GUI verification evidence
+
+---
+
+## Diagnostic Automation Scripts (`scripts/`)
+
+| Script | Platform | Purpose |
+| :--- | :--- | :--- |
+| [`scripts/Invoke-WinTriage.ps1`](scripts/Invoke-WinTriage.ps1) | Windows (PowerShell) | Audits OS build, drive free space, stopped `Automatic` services, SCM Event Viewer errors, and `hosts` overrides |
+| [`scripts/net_triage.sh`](scripts/net_triage.sh) | Linux (Bash / Zsh) | Checks interface IP/APIPA status, default gateway, `/etc/resolv.conf`, `/etc/hosts`, listening sockets (`ss`), and failed `systemd` units |
