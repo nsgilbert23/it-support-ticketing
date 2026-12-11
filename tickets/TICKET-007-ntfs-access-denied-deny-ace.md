@@ -25,7 +25,9 @@
 1. **Reproduce Access Failure & Inspect NTFS Access Control List (ACL):**
    - **Command Run:** `Get-Content "C:\HelpdeskLab\FinanceShare\Q4_Budget.txt"` and `C:\Windows\System32\icacls.exe "C:\HelpdeskLab\FinanceShare"`
    - **Finding:** Although `BUILTIN\Administrators` held inherited Full Control `(I)(OI)(CI)(F)`, the top-level explicit ACE on `C:\HelpdeskLab\FinanceShare` contained an explicit `(OI)(CI)(DENY)(RX)` entry for the user account.
-   - *Evidence:* `../assets/screenshots/ticket-007-before-fault.png`
+   - *Evidence:* 
+
+![ticket-007-before-fault](../assets/screenshots/ticket-007-before-fault.png)
 2. **Verify Windows NTFS ACL Evaluation Order:**
    - **Finding:** In Windows NTFS security evaluation, **explicit `Deny` ACEs take absolute precedence over `Allow` ACEs** (whether explicit or inherited), immediately blocking read/execute access (`RX`) even for members of `BUILTIN\Administrators`.
 
@@ -47,7 +49,9 @@
 - **Verification Proof:**
   - `icacls.exe "C:\HelpdeskLab\FinanceShare"` confirmed the `(DENY)` entry was removed and `Finance_ReadOnly:(OI)(CI)(RX)` was active.
   - `Get-Content "C:\HelpdeskLab\FinanceShare\Q4_Budget.txt"` succeeded and printed `Q4_Budget_2026 = Approved`.
-  - *Evidence:* `../assets/screenshots/ticket-007-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-007-after-resolved](../assets/screenshots/ticket-007-after-resolved.png)
   - Removed temporary lab folder (`Remove-Item -Path "C:\HelpdeskLab" -Recurse -Force`) and test security group (`Remove-LocalGroup -Name "Finance_ReadOnly"`) after verification.
 
 ---

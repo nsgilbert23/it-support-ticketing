@@ -25,11 +25,15 @@
 1. **Verify Local Name Resolution & DNS Client Cache (`Resolve-DnsName` & `Get-DnsClientCache`):**
    - **Command Run:** `Resolve-DnsName -Name "erp.corp.local"` and `Get-DnsClientCache | Where-Object {$_.Entry -like "*erp.corp.local*"}`
    - **Finding:** Both the resolver query and the active Windows DNS Client cache (`Dnscache`) held an entry mapping `erp.corp.local` to `198.51.100.99` (`TimeToLive : 592954`), routing traffic to an unreachable IP address.
-   - *Evidence:* `../assets/screenshots/ticket-010-before-fault.png`
+   - *Evidence:* 
+
+![ticket-010-before-fault](../assets/screenshots/ticket-010-before-fault.png)
 2. **Audit DNS Client Service State & Local Windows `hosts` File:**
    - **Command Run:** `Get-Service -Name Dnscache | Format-List Name, DisplayName, Status, StartType` and `Select-String -Path "C:\Windows\System32\drivers\etc\hosts" -Pattern "erp.corp.local"`
    - **Finding:** `Dnscache` (`DNS Client`) was `Running` (`StartType : Automatic`), ruling out a stopped DNS Client service. However, `Select-String` identified a stale static override on line `5` of `C:\Windows\System32\drivers\etc\hosts` (`198.51.100.99 erp.corp.local`), which Windows loads directly into `Dnscache` ahead of external DNS queries.
-   - *Evidence:* `../assets/screenshots/ticket-010-diagnosis.png`
+   - *Evidence:* 
+
+![ticket-010-diagnosis](../assets/screenshots/ticket-010-diagnosis.png)
 
 ---
 
@@ -49,7 +53,9 @@
 - **Verification Proof:**
   - `ipconfig.exe /flushdns` confirmed `Successfully flushed the DNS Resolver Cache.`
   - `Resolve-DnsName -Name "erp.corp.local"` and `Get-DnsClientCache` confirmed `erp.corp.local` resolved cleanly to `127.0.0.1`.
-  - *Evidence:* `../assets/screenshots/ticket-010-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-010-after-resolved](../assets/screenshots/ticket-010-after-resolved.png)
   - Restored the original `hosts` file (`Move-Item "C:\Windows\System32\drivers\etc\hosts.bak" "C:\Windows\System32\drivers\etc\hosts" -Force`) and ran `ipconfig.exe /flushdns` after verification.
 
 ---

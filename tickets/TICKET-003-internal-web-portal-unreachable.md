@@ -27,11 +27,15 @@
    - **Finding:** Returned empty output, confirming no HTTP daemon was listening on TCP port `8080`.
    - **Isolation Action:** Launched the Python HTTP service (`python3 -m http.server 8080 --directory ~/helpdesk_lab/portal &`, PID `53864`) and verified `0.0.0.0:8080` was `LISTEN`ing via `ss -tlnp | grep 8080`.
    - **Re-Test Result:** Running `curl -I --connect-timeout 3 http://192.168.150.128:8080` still timed out (`Connection timed out after 3010 milliseconds`), proving a secondary network/firewall block.
-   - *Evidence:* `../assets/screenshots/ticket-003-before-fault.png`
+   - *Evidence:* 
+
+![ticket-003-before-fault](../assets/screenshots/ticket-003-before-fault.png)
 2. **Hypothesis 2 — Layer 3/4 Host Firewall Blocking Port 8080:**
    - **Command Run:** `sudo iptables -L INPUT -n --line-numbers`
    - **Finding:** Rule `1` in the `INPUT` chain explicitly dropped all incoming TCP traffic destined for port `8080` (`DROP tcp -- 0.0.0.0/0 0.0.0.0/0 tcp dpt:8080`).
-   - *Evidence:* `../assets/screenshots/ticket-003-after-resolved.png`
+   - *Evidence:* 
+
+![ticket-003-after-resolved](../assets/screenshots/ticket-003-after-resolved.png)
 
 ---
 

@@ -26,11 +26,15 @@
 1. **Layer 1/2 Physical Link & Interface Addressing Check:**
    - **Command Run:** `ip addr show` and `ip route`
    - **Finding:** Interface `eth0` reported `state UP`, ruling out a disconnected virtual cable or disabled NIC. However, `eth0` held a link-local APIPA address (`169.254.197.29/16`) with only local link routes (`169.254.0.0/16` and `224.0.0.0/4`) and zero default gateway, indicating the host was not obtaining a DHCP lease.
-   - *Evidence:* `../assets/screenshots/ticket-004-before-fault.jpg`
+   - *Evidence:* 
+
+![ticket-004-before-fault](../assets/screenshots/ticket-004-before-fault.png)
 2. **Hypothesis — NetworkManager Profile Misconfigured Away From DHCP:**
    - **Command Run:** `nmcli -t -f NAME,DEVICE connection show --active` and `nmcli -f ipv4.method connection show "Wired connection 1"`
    - **Finding:** The active NetworkManager profile `"Wired connection 1"` bound to `eth0` had `ipv4.method` set to `link-local` instead of `auto`, forcing the OS to self-assign an APIPA address rather than requesting a DHCP lease from the local DHCP server.
-   - *Evidence:* `../assets/screenshots/ticket-004-after-resolved.jpg`
+   - *Evidence:* 
+
+![ticket-004-after-resolved](../assets/screenshots/ticket-004-after-resolved.png)
 
 ---
 

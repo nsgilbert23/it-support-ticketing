@@ -25,11 +25,15 @@
 1. **Compare Directory Footprint (`du`) vs. Filesystem Block Usage (`df`):**
    - **Command Run:** `ls -la /var/log/helpdesk_sim`, `du -sh /var/log/helpdesk_sim`, and `df -h /`
    - **Finding:** Although `rm -f /var/log/helpdesk_sim/api_access.log` unlinked the filename from `/var/log/helpdesk_sim` (`du -sh` dropped from `1.1G` to `4.0K`), `df -h /` remained unchanged at `22G` used (`30%`), indicating an active process still held an open file descriptor to the unlinked inode (`2111284`).
-   - *Evidence:* `../assets/screenshots/ticket-014-before-fault.png`
+   - *Evidence:* 
+
+![ticket-014-before-fault](../assets/screenshots/ticket-014-before-fault.png)
 2. **Identify Open Unlinked File Handles (`lsof +L1`):**
    - **Command Run:** `sudo lsof +L1 2>/dev/null | grep helpdesk_sim`
    - **Finding:** `lsof +L1` (files with link count `< 1`) isolated **`python3` (`PID 52740`)** holding file descriptor `3u` (`REG`, `1073741824` bytes, link count `0`) on `/var/log/helpdesk_sim/api_access.log (deleted)`.
-   - *Evidence:* `../assets/screenshots/ticket-014-after-resolved.png`
+   - *Evidence:* 
+
+![ticket-014-after-resolved](../assets/screenshots/ticket-014-after-resolved.png)
 
 ---
 
@@ -47,7 +51,9 @@
 - **Verification Proof:**
   - `sudo lsof +L1 2>/dev/null | grep helpdesk_sim` returned empty output, confirming zero remaining unlinked file descriptors.
   - `df -h /` confirmed `/dev/sda1` dropped from `22G` used (`53G` avail, `30%`) back to `21G` used (`54G` avail, `29%`), reclaiming the full `1.0 GB`.
-  - *Evidence:* `../assets/screenshots/ticket-014-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-014-after-resolved](../assets/screenshots/ticket-014-after-resolved.png)
   - Removed the empty temporary directory (`sudo rmdir /var/log/helpdesk_sim`) after verification.
 
 ---

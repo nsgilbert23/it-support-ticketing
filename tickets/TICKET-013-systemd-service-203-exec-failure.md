@@ -25,13 +25,17 @@
 1. **Service Unit State & Exit Code Check (`systemctl status`):**
    - **Command Run:** `systemctl status helpdesk-worker.service --no-pager`
    - **Finding:** `systemd` reported `ExecStart=/usr/local/bin/helpdesk-workr.sh (code=exited, status=203/EXEC)`, indicating the service manager failed at the `execve()` step before the script could execute.
-   - *Evidence:* `../assets/screenshots/ticket-013-before-fault.png`
+   - *Evidence:* 
+
+![ticket-013-before-fault](../assets/screenshots/ticket-013-before-fault.png)
 2. **Journal Log Triage & Target Binary Audit (`journalctl` & `ls -l`):**
    - **Command Run:** `sudo journalctl -u helpdesk-worker.service -n 10 --no-pager` and `ls -l /usr/local/bin/helpdesk-worker*`
    - **Finding:** Two compounding faults prevented execution:
      1. `journalctl` logged `Unable to locate executable '/usr/local/bin/helpdesk-workr.sh': No such file or directory` due to a typo in `ExecStart` (`helpdesk-workr.sh` instead of `helpdesk-worker.sh`).
      2. `ls -l` showed `/usr/local/bin/helpdesk-worker.sh` had mode `-rw-r--r--` (`0644`), missing the executable (`+x`) permission bit required by `systemd`.
-   - *Evidence:* `../assets/screenshots/ticket-013-after-resolved.jpg`
+   - *Evidence:* 
+
+![ticket-013-after-resolved](../assets/screenshots/ticket-013-after-resolved.png)
 
 ---
 
@@ -52,7 +56,9 @@
 - **Verification Proof:**
   - `systemctl status helpdesk-worker.service --no-pager` confirmed `Active: active (running)` (`Main PID: 41852 (helpdesk-worker)`).
   - `cat /var/log/helpdesk-worker.log` confirmed active heartbeat logging (`[2026-12-08T19:15:57+02:00] Helpdesk worker heartbeat OK`).
-  - *Evidence:* `../assets/screenshots/ticket-013-after-resolved.jpg`
+  - *Evidence:* 
+
+![ticket-013-after-resolved](../assets/screenshots/ticket-013-after-resolved.png)
   - Cleaned up temporary lab artifacts (`sudo systemctl stop helpdesk-worker.service`, removed the test unit, script, and log file, and ran `sudo systemctl daemon-reload`) after verification.
 
 ---

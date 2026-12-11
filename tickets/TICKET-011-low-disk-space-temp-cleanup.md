@@ -29,14 +29,18 @@
      Get-ChildItem -Path "C:\HelpdeskLab" -Recurse -File | Sort-Object Length -Descending | Select-Object FullName, @{Name="SizeMB";Expression={[math]::Round($_.Length / 1MB, 1)}}, LastWriteTime
      ```
    - **Finding:** Drive `C:` showed `236.34 GB` used and `43.34 GB` free. Recursive size sorting isolated two oversized temporary cache files inside `C:\HelpdeskLab\TempCache`: `update_pkg_cache_01.tmp` (`1024 MB`) and `app_crash_dump_02.log` (`500 MB`).
-   - *Evidence:* `../assets/screenshots/ticket-011-before-fault.png`
+   - *Evidence:* 
+
+![ticket-011-before-fault](../assets/screenshots/ticket-011-before-fault.png)
 2. **Reclaimable Storage Calculation (`Measure-Object`):**
    - **Command Run:**
      ```powershell
      Get-ChildItem -Path "C:\HelpdeskLab\TempCache" -File | Measure-Object -Property Length -Sum | Select-Object Count, @{Name="ReclaimableGB";Expression={[math]::Round($_.Sum / 1GB, 2)}}
      ```
    - **Finding:** Verified `Count : 2` non-essential cache files totaling `1.49 GB` (`ReclaimableGB : 1.49`) safe to purge without affecting user documents or system binaries.
-   - *Evidence:* `../assets/screenshots/ticket-011-after-resolved.png`
+   - *Evidence:* 
+
+![ticket-011-after-resolved](../assets/screenshots/ticket-011-after-resolved.png)
 
 ---
 
@@ -53,7 +57,9 @@
      ```
 - **Verification Proof:**
   - `Get-PSDrive -Name C` confirmed `UsedGB` dropped from `236.34 GB` to `234.84 GB` and `FreeGB` increased from `43.34 GB` to `44.84 GB` (`+1.50 GB` reclaimed).
-  - *Evidence:* `../assets/screenshots/ticket-011-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-011-after-resolved](../assets/screenshots/ticket-011-after-resolved.png)
   - Removed the temporary lab directory (`Remove-Item -Path "C:\HelpdeskLab" -Recurse -Force`) after verification.
 
 ---

@@ -26,11 +26,15 @@
    - **Command Run:** `sudo journalctl -u ssh -n 15 --no-pager`
    - **Finding:** `ssh.service` was active on TCP port `22`, but `sshd-session[60071]` logged an explicit security rejection:
      `Authentication refused: bad ownership or modes for file /home/dev_deploy/.ssh/authorized_keys`
-   - *Evidence:* `../assets/screenshots/ticket-005-before-fault.jpg`
+   - *Evidence:* 
+
+![ticket-005-before-fault](../assets/screenshots/ticket-005-before-fault.png)
 2. **File & Directory Permission Audit:**
    - **Command Run:** `sudo ls -ld /home/dev_deploy /home/dev_deploy/.ssh` and `sudo ls -la /home/dev_deploy/.ssh`
    - **Finding:** While `/home/dev_deploy` had `drwx------` (`0700`), both `/home/dev_deploy/.ssh` (`drwxrwxrwx`) and `/home/dev_deploy/.ssh/authorized_keys` (`-rwxrwxrwx`) had `0777` world-writable permissions, violating OpenSSH `StrictModes` security checks.
-   - *Evidence:* `../assets/screenshots/ticket-005-after-resolved.jpg`
+   - *Evidence:* 
+
+![ticket-005-after-resolved](../assets/screenshots/ticket-005-after-resolved.png)
 
 ---
 

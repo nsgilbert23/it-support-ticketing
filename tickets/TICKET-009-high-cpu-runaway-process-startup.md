@@ -26,11 +26,15 @@
 1. **Startup Persistence Audit (`Win32_StartupCommand`):**
    - **Command Run:** `Get-CimInstance Win32_StartupCommand | Where-Object {$_.Name -like "*Helpdesk*"} | Select-Object Name, Command, Location`
    - **Finding:** Identified an unauthorized startup entry named `HelpdeskTelemetrySim` executing `powershell.exe -WindowStyle Hidden -Command Start-Sleep 1` from the Current User `Run` registry hive (`HKU\...\Software\Microsoft\Windows\CurrentVersion\Run`).
-   - *Evidence:* `../assets/screenshots/ticket-009-before-fault.png`
+   - *Evidence:* 
+
+![ticket-009-before-fault](../assets/screenshots/ticket-009-before-fault.png)
 2. **Active Process & Command-Line Isolation (`Win32_Process`):**
    - **Command Run:** `Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" | Select-Object ProcessId, WorkingSetSize, CommandLine | Format-List`
    - **Finding:** Four `powershell.exe` processes were active. Inspecting `CommandLine` distinguished the legitimate interactive console (`PID 31460`) and VS Code integrated terminals (`PID 19584`, `PID 35784`) from the rogue hidden loop **`PID 44080`** (`-NoProfile -Command "$buf = New-Object Byte[] (150MB); while($true){ [Math]::Sqrt(987654321) | Out-Null }"`).
-   - *Evidence:* `../assets/screenshots/ticket-009-diagnosis.png`
+   - *Evidence:* 
+
+![ticket-009-diagnosis](../assets/screenshots/ticket-009-diagnosis.png)
 
 ---
 
@@ -52,7 +56,9 @@
 - **Verification Proof:**
   - `Get-CimInstance Win32_StartupCommand | Where-Object {$_.Name -like "*Helpdesk*"}` returned empty output, confirming startup persistence was removed.
   - `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5` confirmed `PID 44080` was terminated and system CPU/memory utilization returned to normal idle levels.
-  - *Evidence:* `../assets/screenshots/ticket-009-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-009-after-resolved](../assets/screenshots/ticket-009-after-resolved.png)
 
 ---
 

@@ -25,11 +25,15 @@
 1. **Reproduce Service Account Lockout:**
    - **Command Run:** `sudo -u svc_app cat /opt/app_service/config.env` and `ls -ld /opt/app_service /opt/app_service/config.env`
    - **Finding:** Executing as `svc_app` resulted in `Permission denied`. `/opt/app_service` had permissions `drwx------` (`0700`) and an unmapped numeric owner `700` instead of `svc_app`, preventing `svc_app` from traversing (`+x`) the parent directory.
-   - *Evidence:* `../assets/screenshots/ticket-012-before-fault.png`
+   - *Evidence:* 
+
+![ticket-012-before-fault](../assets/screenshots/ticket-012-before-fault.png)
 2. **Trace Full Path Ownership & Modes (`namei -l`):**
    - **Command Run:** `sudo namei -l /opt/app_service/config.env`
    - **Finding:** `/` and `/opt` had standard `drwxr-xr-x root root` permissions, but both `/opt/app_service` (`drwx------ 700 root`) and `/opt/app_service/config.env` (`-rw------- 700 root`) were owned by numeric UID `700` with zero group or world read/execute bits.
-   - *Evidence:* `../assets/screenshots/ticket-012-after-resolved.png`
+   - *Evidence:* 
+
+![ticket-012-after-resolved](../assets/screenshots/ticket-012-after-resolved.png)
 
 ---
 
@@ -50,7 +54,9 @@
   - `sudo ls -ld /opt/app_service /opt/app_service/logs` confirmed `drwxr-x---` (`0750`) owned by `svc_app svc_app`.
   - `sudo -u svc_app cat /opt/app_service/config.env` returned `APP_ENV=production`.
   - `sudo -u svc_app touch /opt/app_service/logs/startup.log && sudo ls -l /opt/app_service/logs/startup.log` confirmed `svc_app` created `-rw-rw-r-- 1 svc_app svc_app ... startup.log`.
-  - *Evidence:* `../assets/screenshots/ticket-012-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-012-after-resolved](../assets/screenshots/ticket-012-after-resolved.png)
   - Cleaned up temporary lab directory and service account (`sudo rm -rf /opt/app_service && sudo userdel svc_app`) after verification.
 
 ---

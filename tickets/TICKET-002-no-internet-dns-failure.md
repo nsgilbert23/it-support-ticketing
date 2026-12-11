@@ -30,11 +30,15 @@
    - **Command Run:** `ip route` and `ping -c 3 8.8.8.8`
    - **Finding:** The routing table pointed the default route to an invalid TEST-NET IP (`192.0.2.254`) instead of the subnet's NAT gateway (`192.168.150.2`), causing `Destination Host Unreachable`.
    - **Isolation Test:** Replaced the default route with `192.168.150.2` and re-ran `ping -c 3 8.8.8.8`. External IP ICMP replies succeeded (`64 bytes from 8.8.8.8: ttl=128`), confirming Layer 3 IP routing was restored.
-   - *Evidence:* `../assets/screenshots/ticket-002-before-fault.png`
+   - *Evidence:* 
+
+![ticket-002-before-fault](../assets/screenshots/ticket-002-before-fault.png)
 3. **Hypothesis 2 — Layer 7 DNS Resolver / Upstream Forwarder Failure:**
    - **Command Run:** `nslookup example.com` and `cat /etc/resolv.conf`
    - **Finding:** Even after restoring IP routing to `8.8.8.8`, domain lookups still timed out against Tailscale MagicDNS (`100.100.100.100#53`) because `/etc/resolv.conf` lacked a valid upstream NAT DNS forwarder (`192.168.150.2`).
-   - *Evidence:* `../assets/screenshots/ticket-002-after-resolved.png`
+   - *Evidence:* 
+
+![ticket-002-after-resolved](../assets/screenshots/ticket-002-after-resolved.png)
 
 ---
 

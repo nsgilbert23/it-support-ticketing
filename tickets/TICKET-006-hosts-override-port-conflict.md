@@ -25,11 +25,15 @@
 1. **Hypothesis 1 — Local Name Resolution Override (`/etc/hosts`):**
    - **Command Run:** `getent hosts intranet.corp.local` and `grep -n "intranet.corp.local" /etc/hosts`
    - **Finding:** Line `7` of `/etc/hosts` contained a stale static entry (`198.51.100.44 intranet.corp.local`), overriding local resolution and routing HTTP requests to an unreachable IP instead of `127.0.0.1`.
-   - *Evidence:* `../assets/screenshots/ticket-006-before-fault.jpg`
+   - *Evidence:* 
+
+![ticket-006-before-fault](../assets/screenshots/ticket-006-before-fault.png)
 2. **Hypothesis 2 — Rogue Process Occupying TCP Port `8090`:**
    - **Command Run:** `ss -tlnp | grep 8090`
    - **Finding:** An orphaned `python3` listener (`pid=84179`) was bound to `0.0.0.0:8090`, blocking the legitimate HTTP server from binding to the port (`Errno 98`).
-   - *Evidence:* `../assets/screenshots/ticket-006-diagnosis.png`
+   - *Evidence:* 
+
+![ticket-006-diagnosis](../assets/screenshots/ticket-006-diagnosis.png)
 
 ---
 
@@ -52,7 +56,9 @@
      ```
 - **Verification Proof:**
   - `curl -i http://intranet.corp.local:8090` returned `HTTP/1.0 200 OK` (`Server: SimpleHTTP/0.6 Python/3.13.12`) and `<h1>Corporate Intranet v2 - Healthy</h1>`.
-  - *Evidence:* `../assets/screenshots/ticket-006-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-006-after-resolved](../assets/screenshots/ticket-006-after-resolved.png)
   - Cleaned up temporary lab files (`pkill -f "http.server 8090"`, removed `/etc/hosts` test line, and deleted `~/helpdesk_lab/intranet`).
 
 ---

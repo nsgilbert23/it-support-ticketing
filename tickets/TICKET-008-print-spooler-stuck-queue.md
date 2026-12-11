@@ -26,11 +26,15 @@
 1. **Service Status & Startup Configuration Inspection:**
    - **Command Run:** `Get-Service -Name Spooler | Format-List Name, Status, StartType` and `Start-Service -Name Spooler`
    - **Finding:** The `Spooler` service was stopped and its `StartType` had been set to `Disabled`, preventing manual or automatic service startup (`CouldNotStartService`).
-   - *Evidence:* `../assets/screenshots/ticket-008-before-fault.png`
+   - *Evidence:* 
+
+![ticket-008-before-fault](../assets/screenshots/ticket-008-before-fault.png)
 2. **Spooler Queue Directory Audit:**
    - **Command Run:** `Get-ChildItem "C:\Windows\System32\spool\PRINTERS"`
    - **Finding:** Two leftover spool job artifacts (`00042.shd` shadow header and `00042.spl` payload, 48 bytes each) were present in the system spool queue, which can cause immediate spooler crashes upon restart if corrupted.
-   - *Evidence:* `../assets/screenshots/ticket-008-before-fault.png`
+   - *Evidence:* 
+
+![ticket-008-before-fault](../assets/screenshots/ticket-008-before-fault.png)
 
 ---
 
@@ -53,7 +57,9 @@
 - **Verification Proof:**
   - `Get-Service -Name Spooler | Format-List Name, Status, StartType` confirmed `Status : Running` and `StartType : Automatic`.
   - `Get-Printer | Select-Object Name, PrinterStatus, DriverName` confirmed all installed printers (`OneNote (Desktop) - Protected`, `OneNote (Desktop)`, and `Microsoft Print to PDF`) returned `PrinterStatus : Normal`.
-  - *Evidence:* `../assets/screenshots/ticket-008-after-resolved.png`
+  - *Evidence:* 
+
+![ticket-008-after-resolved](../assets/screenshots/ticket-008-after-resolved.png)
 
 ---
 

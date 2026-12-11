@@ -27,11 +27,17 @@
 2. **Hypothesis 1 — Excess Startup Load & Memory Contention:**
    - **Test / Tool Used:** Inspected **Task Manager → Startup apps** and **Processes** tabs, plus **Resource Monitor → Memory & Disk**.
    - **Finding:** Multiple non-essential consumer and utility applications (`BlueStacksServices`, `Power Automate Desktop`, `XBOX`, `IDMan`, `WhatsApp`, `Microsoft Teams`, `OneDrive`) were enabled at startup. Resource Monitor confirmed `75%` physical memory usage with `0 Hard Faults/sec` and healthy disk activity (`7 MB/sec` Disk I/O, `2%` Highest Active Time), ruling out SSD failure or severe RAM exhaustion.
-   - *Evidence:* `../assets/screenshots/ticket-001-startup-apps.png` and `../assets/screenshots/ticket-001-resource-monitor.png`
+   - *Evidence:* 
+
+![ticket-001-startup-apps](../assets/screenshots/ticket-001-startup-apps.png) and 
+
+![ticket-001-resource-monitor](../assets/screenshots/ticket-001-resource-monitor.png)
 3. **Hypothesis 2 — Underlying OS or Driver Faults:**
    - **Test / Tool Used:** Filtered **Event Viewer → Windows Logs → System** for `Critical` and `Error` events and inspected **Device Manager**.
    - **Finding:** Physical network (`Intel Wi-Fi 6 AX203`) and display adapters reported no errors. System log showed `Event ID 7031` (`Service Control Manager` — `WpnUserService` auto-restarted after unexpected termination), which is a minor background notification service recovery rather than a system-wide crash.
-   - *Evidence:* `../assets/screenshots/ticket-001-event-viewer.png`
+   - *Evidence:* 
+
+![ticket-001-event-viewer](../assets/screenshots/ticket-001-event-viewer.png)
 
 ---
 

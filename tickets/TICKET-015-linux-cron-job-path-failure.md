@@ -25,11 +25,15 @@
 1. **Verify Job Execution Logs & Missing Output Artifact (`journalctl` & `ls`):**
    - **Command Run:** `ls -l /var/log/db_backup_sim.log` and `sudo journalctl -u cron -n 10 --no-pager`
    - **Finding:** The `cron` daemon was active and dispatching `CMD (db_backup_sim.sh)` on schedule, but stderr output was discarded (`No MTA installed, discarding output`) and `/var/log/db_backup_sim.log` was never created.
-   - *Evidence:* `../assets/screenshots/ticket-015-before-fault.png`
+   - *Evidence:* 
+
+![ticket-015-before-fault](../assets/screenshots/ticket-015-before-fault.png)
 2. **Audit Cron Job Definition & Script Path (`cat` & `which`):**
    - **Command Run:** `cat /etc/cron.d/helpdesk-backup` and `sudo which db_backup_sim.sh`
    - **Finding:** `/etc/cron.d/helpdesk-backup` invoked `db_backup_sim.sh` using a bare filename without defining `PATH`, whereas `sudo which db_backup_sim.sh` showed the executable resided at `/usr/local/sbin/db_backup_sim.sh`. Because `cron` defaults to a minimal `PATH=/usr/bin:/bin`, `/bin/sh` failed with `db_backup_sim.sh: not found`.
-   - *Evidence:* `../assets/screenshots/ticket-015-after-resolved.jpg`
+   - *Evidence:* 
+
+![ticket-015-after-resolved](../assets/screenshots/ticket-015-after-resolved.png)
 
 ---
 
@@ -51,7 +55,9 @@
 - **Verification Proof:**
   - `sudo journalctl -u cron -n 6 --no-pager` confirmed `cron[897]: (*system*helpdesk-backup) RELOAD (/etc/cron.d/helpdesk-backup)` and clean execution of `CMD (/usr/local/sbin/db_backup_sim.sh)` at `19:48:03` with no discarded error output.
   - `ls -l /var/log/db_backup_sim.log` and `cat /var/log/db_backup_sim.log` confirmed the log file was created and recorded `[2026-12-08T19:48:03+02:00] Automated DB backup completed successfully`.
-  - *Evidence:* `../assets/screenshots/ticket-015-after-resolved.jpg`
+  - *Evidence:* 
+
+![ticket-015-after-resolved](../assets/screenshots/ticket-015-after-resolved.png)
   - Removed temporary lab files (`sudo rm -f /etc/cron.d/helpdesk-backup /usr/local/sbin/db_backup_sim.sh /var/log/db_backup_sim.log`) after verification.
 
 ---
