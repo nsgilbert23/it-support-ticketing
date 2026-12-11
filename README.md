@@ -1,6 +1,6 @@
-# IT Support & Systems Engineering Ticketing Portfolio (`it-support-ticketing`)
+﻿# IT Support & Systems Engineering Ticketing Portfolio (`it-support-ticketing`)
 
-A hands-on Tier-1 / Tier-2 IT Support and Systems Administration portfolio documenting end-to-end incident triage, root-cause analysis (RCA), remediation, and verification across **Windows 11 Pro** and **Linux (Kali / Debian)** environments. Every ticket and engineering runbook reproduces a real-world enterprise escalation with terminal evidence, diagnostic commands, and inline screenshots.
+A hands-on Tier-1 / Tier-2 IT Support and Systems Administration portfolio documenting end-to-end incident triage, root-cause analysis (RCA), remediation, and verification across **Windows 11 Pro** and **Linux (Kali / Debian)** environments. Each ticket and engineering runbook reproduces a real-world enterprise escalation with terminal evidence, diagnostic commands, and inline screenshots.
 
 ---
 
