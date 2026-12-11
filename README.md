@@ -80,3 +80,22 @@ it-support-ticketing/
 | :--- | :--- | :--- |
 | [`scripts/Invoke-WinTriage.ps1`](scripts/Invoke-WinTriage.ps1) | Windows (PowerShell) | Audits OS build, drive free space, stopped `Automatic` services, SCM Event Viewer errors, and `hosts` overrides |
 | [`scripts/net_triage.sh`](scripts/net_triage.sh) | Linux (Bash / Zsh) | Checks interface IP/APIPA status, default gateway, `/etc/resolv.conf`, `/etc/hosts`, listening sockets (`ss`), and failed `systemd` units |
+
+---
+
+## Tier-1 / Tier-2 Diagnostic Triage Methodology
+
+```mermaid
+flowchart TD
+    A[Incident Reported] --> B{Scope & Layer?}
+    B -->|Network / Connectivity| C[Check Link & IP: ip addr / Get-NetIPAddress]
+    C -->|169.254.x.x APIPA| D[Fix DHCP Profile / Lease: nmcli / ipconfig]
+    C -->|Valid IP| E[Ping Default Gateway & Public IP 8.8.8.8]
+    E -->|Gateway Fails| F[Restore Default Route: ip route]
+    E -->|IP Works, Name Fails| G[Audit hosts File vs DNS Resolver]
+    B -->|Application / Port| H[Verify Listening Socket: ss -tlnp / Get-NetTCPConnection]
+    H -->|Port Blocked| I[Audit Firewall Rules: iptables / Windows Defender Firewall]
+    H -->|Address in Use| J[Identify & Stop Orphaned PID]
+    B -->|OS / Service / Permissions| K[Inspect Service & Logs: systemctl / journalctl / Get-WinEvent]
+    K -->|Service Config / Exec| L[Fix Dependencies, Ownership & Permissions: sc.exe / chmod / icacls]
+    D & F & G & I & J & L --> M[Verify Fix, Capture Evidence & Document RCA]
