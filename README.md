@@ -53,6 +53,21 @@ A hands-on Tier-1 / Tier-2 IT Support and Systems Administration portfolio docum
 
 ---
 
+## Ticketing & SLA Management Lab (`osTicket` + Docker)
+
+To simulate real-world help desk intake, priority triage, and SLA enforcement, I deployed a containerized **osTicket** instance (`devinsolutions/osticket:latest` + `mariadb:10.11`) on Kali Linux and processed live incident workflows from end to end.
+
+- **Full Lab Write-Up & SLA Matrix:** [`docs/ticketing-sla-lab.md`](docs/ticketing-sla-lab.md)
+- **Configured SLA Tiers:**
+  - **High (`Urgent - 2 Hour SLA`):** Core service outages (`Printing & Services`)
+  - **Normal (`Normal - 8 Hour SLA`):** NTFS ACL and shared drive lockouts (`Access & Permissions`)
+  - **Low (`Low - 24 Hour SLA`):** Non-blocking startup and system health checks (`Workstation Performance`)
+- **Verification Evidence:**
+  - [Multi-Priority Open Queue (`assets/screenshots/osticket-open-queue.png`)](assets/screenshots/osticket-open-queue.png)
+  - [Resolved Ticket & Audit Trail (`assets/screenshots/osticket-resolved-thread.png`)](assets/screenshots/osticket-resolved-thread.png)
+
+
+
 ## Repository Structure
 
 ```text
@@ -100,3 +115,11 @@ flowchart TD
     K -->|Service Config / Exec| L[Fix Dependencies, Ownership & Permissions: sc.exe / chmod / icacls]
     D & F & G & I & J & L --> M[Verify Fix, Capture Evidence & Document RCA]
 
+
+├── assets/
+│   └── screenshots/
+│       ├── osticket-open-queue.png
+│       └── osticket-resolved-thread.png
+├── docs/
+│   ├── windows-install-recovery.md
+│   └── ticketing-sla-lab.md
