@@ -64,12 +64,12 @@ The repository contains **25 documented incident tickets** covering Windows work
 
 | Ticket | Incident | Type | Main Skills |
 |---|---|---|---|
-| [TICKET-001](tickets/TICKET-001-slow-computer.md) | Slow boot performance and application startup latency | GUI + CLI | Task Manager, startup applications, service investigation |
-| [TICKET-007](tickets/TICKET-007-ntfs-access-denied-deny-ace.md) | Shared Finance directory inaccessible because of an explicit NTFS Deny permission | GUI + CLI | NTFS permissions, `icacls`, `Get-Acl`, group inheritance |
-| [TICKET-008](tickets/TICKET-008-print-spooler-stuck-queue.md) | Print Spooler service disabled with corrupted spool queue files | GUI + CLI | Windows services, Service Control, print queue management |
+| [TICKET-001](tickets/TICKET-001-slow-computer.md) | Slow boot performance and application startup latency | GUI | Task Manager, startup applications, service investigation |
+| [TICKET-007](tickets/TICKET-007-ntfs-access-denied-deny-ace.md) | Shared Finance directory inaccessible because of an explicit NTFS Deny permission | CLI | NTFS permissions, `icacls`, `Get-Acl`, group inheritance |
+| [TICKET-008](tickets/TICKET-008-print-spooler-stuck-queue.md) | Print Spooler service disabled with corrupted spool queue files | CLI | Windows services, Service Control, print queue management |
 | [TICKET-009](tickets/TICKET-009-high-cpu-runaway-process-startup.md) | Workstation slowdown and high fan noise caused by a runaway background process and unauthorized startup entry | GUI + CLI | Task Manager, PowerShell, process and startup investigation |
-| [TICKET-010](tickets/TICKET-010-windows-dns-cache-hosts-override.md) | Internal ERP portal unreachable because of a stale Windows hosts override and DNS cache | GUI + CLI | DNS diagnostics, DNS Client cache, hosts file |
-| [TICKET-011](tickets/TICKET-011-low-disk-space-temp-cleanup.md) | Low system-drive space affecting Windows maintenance and update extraction | GUI + CLI | Disk cleanup, storage diagnostics, PowerShell |
+| [TICKET-010](tickets/TICKET-010-windows-dns-cache-hosts-override.md) | Internal ERP portal unreachable because of a stale Windows hosts override and DNS cache | CLI | DNS diagnostics, DNS Client cache, hosts file |
+| [TICKET-011](tickets/TICKET-011-low-disk-space-temp-cleanup.md) | Low system-drive space affecting Windows maintenance and update extraction | CLI | Disk cleanup, storage diagnostics, PowerShell |
 | [TICKET-016](tickets/TICKET-016.md) | Laptop battery drain and power management audit | GUI + CLI | Power Options, Device Manager, ACPI battery, `powercfg` |
 | [TICKET-017](tickets/TICKET-017.md) | External monitor not detected | GUI | Display settings, projection modes, graphics adapter and driver checks |
 | [TICKET-018](tickets/TICKET-018.md) | USB device not recognized due to descriptor request failure | GUI + CLI | Device Manager, USB controllers, PowerShell `Get-PnpDevice` |
