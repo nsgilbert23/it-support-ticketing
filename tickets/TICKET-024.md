@@ -42,7 +42,7 @@ icacls "C:\ShareData"
   - `NT AUTHORITY\Authenticated Users:(I)(M)` — Inherited, Modify on folder
   - `NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)` — Inherited, Modify for child objects
 
-![SMB Share CLI Creation & ACL Audit](../../assets/screenshots/ticket-024-smb-create-cli.png)
+![SMB Share CLI Creation & ACL Audit](../assets/screenshots/ticket-024-smb-create-cli.png)
 
 > **Security Note (Most-Restrictive Rule):** Windows enforces the **most restrictive** permission between Share and NTFS levels. Even though the SMB share grants `Everyone: Full Control`, effective access is governed by the NTFS ACL (`Authenticated Users` limited to **Modify**, `BUILTIN\Users` limited to **Read & Execute**). In production, replace `Everyone` on the SMB share with a dedicated AD/local security group (e.g., `Finance_Share_RW`).
 
@@ -64,7 +64,7 @@ Mode                 LastWriteTime         Length Name
 ```
 Both UNC paths resolved cleanly and returned `report.txt` (`70 bytes`).
 
-![UNC Path Connectivity Verification](../../assets/screenshots/ticket-024-unc-verify-cli.png)
+![UNC Path Connectivity Verification](../assets/screenshots/ticket-024-unc-verify-cli.png)
 
 ---
 
@@ -76,7 +76,7 @@ Verified share state, network path, and permissions visually via **File Explorer
 - **Password Protection:** Controlled via *Network and Sharing Center* (users without a valid local/domain account require credentials or password-protected sharing adjusted in lab environments)
 - **Permissions for `Everyone`:** `Full Control`, `Change`, and `Read` checked (`Allow`)
 
-![SMB Share Properties GUI](../../assets/screenshots/ticket-024-smb-permissions-gui.png)
+![SMB Share Properties GUI](../assets/screenshots/ticket-024-smb-permissions-gui.png)
 
 ---
 
