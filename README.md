@@ -6,7 +6,7 @@ This repository documents hands-on troubleshooting exercises, incident reports, 
 
 The objective is to demonstrate a structured IT support workflow: understanding user problems, investigating symptoms, identifying root causes, applying appropriate resolutions, verifying results, and documenting incidents professionally.
 
-> **Lab scope:** The incidents and service-desk workflows are simulated learning exercises performed in controlled Windows and Linux environments. They are not claims of production IT employment or access to a live company's infrastructure.
+> **Lab scope:** The incidents and service-desk workflows are simulated learning exercises performed in controlled Windows and Linux environments. User names, departments, assets, and incident scenarios in the reports are fictionalized for practice. They are not claims of production IT employment or access to a live company's infrastructure.
 
 ---
 
@@ -23,7 +23,7 @@ The objective is to demonstrate a structured IT support workflow: understanding 
 | Ticketing System | osTicket |
 | Containerization | Docker and Docker Compose |
 | Automation | PowerShell and Bash |
-| Documented Incidents | 15 tickets |
+| Documented Incidents | **25 tickets** |
 
 ## 2. Lab Environment
 
@@ -43,8 +43,8 @@ The primary workstation specification is documented in [Workstation Specificatio
 
 ### Virtual Lab Systems
 
-- **Windows 11 Pro VM:** Used for Windows installation, services, permissions, event-log investigations, and recovery exercises.
-- **Kali Linux VM:** Used for Linux networking, service management, SSH, storage, and scheduled-task troubleshooting.
+- **Windows 11 Pro VM:** Used for Windows installation, services, permissions, event-log investigations, remote access, and recovery exercises.
+- **Kali Linux VM:** Used for Linux networking, service management, SSH, storage, firewall, and scheduled-task troubleshooting.
 - **osTicket environment:** Locally deployed using Docker Compose and MariaDB for service-desk and SLA workflow practice.
 
 Each technical exercise documents its relevant environment and tools.
@@ -53,34 +53,59 @@ Each technical exercise documents its relevant environment and tools.
 
 ## 3. Incident and Troubleshooting Ticket Index
 
-The repository currently contains 15 documented incident tickets.
+The repository contains **25 documented incident tickets** covering Windows workstation support, Linux administration, networking, remote access, collaboration tools, and endpoint provisioning.
 
-### Windows Workstation Support
+**Troubleshooting method legend:**
+- **GUI** — Troubleshooting performed through graphical interfaces such as Windows Settings, Control Panel, Device Manager, and management consoles.
+- **CLI** — Troubleshooting performed through command-line tools such as PowerShell, Command Prompt, and Linux shell commands.
+- **GUI + CLI** — The report documents both graphical and command-line investigation or verification.
 
-| Ticket | Incident | Main Skills |
-|---|---|---|
-| [TICKET-001](tickets/TICKET-001-slow-computer.md) | Slow boot performance and application startup latency | Task Manager, startup applications, service investigation |
-| [TICKET-007](tickets/TICKET-007-ntfs-access-denied-deny-ace.md) | Shared Finance directory inaccessible because of an explicit NTFS Deny permission | NTFS permissions, `icacls`, `Get-Acl`, group inheritance |
-| [TICKET-008](tickets/TICKET-008-print-spooler-stuck-queue.md) | Print Spooler service disabled with a stuck print queue | Windows services, `sc.exe`, Print Spooler |
-| [TICKET-009](tickets/TICKET-009-high-cpu-runaway-process-startup.md) | Workstation slowdown and high fan noise caused by a runaway startup process | Task Manager, PowerShell process investigation |
-| [TICKET-010](tickets/TICKET-010-windows-dns-cache-hosts-override.md) | Internal ERP portal unreachable because of stale DNS cache and a hosts override | DNS diagnostics, `Resolve-DnsName`, hosts file |
-| [TICKET-011](tickets/TICKET-011-low-disk-space-temp-cleanup.md) | Low system-drive space affecting Windows maintenance and updates | Disk cleanup, Storage Sense, PowerShell |
+### Windows Workstation, Hardware and Operating System Support
 
-### Linux Networking, Security and Services
+| Ticket | Incident | Type | Main Skills |
+|---|---|---|---|
+| [TICKET-001](tickets/TICKET-001-slow-computer.md) | Slow boot performance and application startup latency | GUI + CLI | Task Manager, startup applications, service investigation |
+| [TICKET-007](tickets/TICKET-007-ntfs-access-denied-deny-ace.md) | Shared Finance directory inaccessible because of an explicit NTFS Deny permission | GUI + CLI | NTFS permissions, `icacls`, `Get-Acl`, group inheritance |
+| [TICKET-008](tickets/TICKET-008-print-spooler-stuck-queue.md) | Print Spooler service disabled with corrupted spool queue files | GUI + CLI | Windows services, Service Control, print queue management |
+| [TICKET-009](tickets/TICKET-009-high-cpu-runaway-process-startup.md) | Workstation slowdown and high fan noise caused by a runaway background process and unauthorized startup entry | GUI + CLI | Task Manager, PowerShell, process and startup investigation |
+| [TICKET-010](tickets/TICKET-010-windows-dns-cache-hosts-override.md) | Internal ERP portal unreachable because of a stale Windows hosts override and DNS cache | GUI + CLI | DNS diagnostics, DNS Client cache, hosts file |
+| [TICKET-011](tickets/TICKET-011-low-disk-space-temp-cleanup.md) | Low system-drive space affecting Windows maintenance and update extraction | GUI + CLI | Disk cleanup, storage diagnostics, PowerShell |
+| [TICKET-016](tickets/TICKET-016.md) | Laptop battery drain and power management audit | GUI + CLI | Power Options, Device Manager, ACPI battery, `powercfg` |
+| [TICKET-017](tickets/TICKET-017.md) | External monitor not detected | GUI | Display settings, projection modes, graphics adapter and driver checks |
+| [TICKET-018](tickets/TICKET-018.md) | USB device not recognized due to descriptor request failure | GUI + CLI | Device Manager, USB controllers, PowerShell `Get-PnpDevice` |
+| [TICKET-021](tickets/TICKET-021.md) | Temporary Windows profile and profile registry audit | GUI + CLI | User profiles, Registry Editor, Event Viewer, PowerShell SID checks |
+| [TICKET-023](tickets/TICKET-023.md) | Windows Update failure investigation and cache audit | GUI + CLI | Windows Update, update services, troubleshooter, PowerShell |
+| [TICKET-025](tickets/TICKET-025.md) | New employee workstation setup and baseline audit | GUI + CLI | Local user provisioning, group membership, BitLocker audit |
 
-| Ticket | Incident | Main Skills |
-|---|---|---|
-| [TICKET-002](tickets/TICKET-002-no-internet-dns-failure.md) | Loss of internet access and DNS resolution | Ping, routing, DNS troubleshooting |
-| [TICKET-003](tickets/TICKET-003-internal-web-portal-unreachable.md) | Internal web portal unreachable because of an iptables rule | Linux firewall, ports, connectivity |
-| [TICKET-004](tickets/TICKET-004-dhcp-apipa-lease-failure.md) | Workstation assigned an APIPA address after a DHCP problem | DHCP, IP addressing, NetworkManager |
-| [TICKET-005](tickets/TICKET-005-ssh-key-auth-permissions-failure.md) | SSH key authentication rejected because of incorrect SSH file permissions | SSH, file permissions, authentication |
-| [TICKET-006](tickets/TICKET-006-hosts-override-port-conflict.md) | Intranet portal unreachable because of a stale hosts entry and port conflict | Name resolution, ports, Linux networking |
-| [TICKET-012](tickets/TICKET-012-linux-service-ownership-permissions.md) | Linux background service fails because of file ownership and execution permissions | systemd, ownership, permissions |
-| [TICKET-013](tickets/TICKET-013-systemd-service-203-exec-failure.md) | Custom systemd service fails with exit code 203/EXEC | systemd, executable paths, service diagnostics |
-| [TICKET-014](tickets/TICKET-014-linux-deleted-open-file-handle-disk-space.md) | Disk space remains occupied after deleting a log file held open by a process | Linux storage, file handles, `lsof` |
-| [TICKET-015](tickets/TICKET-015-linux-cron-job-path-failure.md) | Scheduled cron backup job fails because of a restricted PATH environment | Cron, environment variables, scheduled tasks |
+### Linux Administration, Networking and Services
 
-Each ticket report includes the incident description, investigation, findings, root cause, resolution, verification, and relevant supporting evidence.
+| Ticket | Incident | Type | Main Skills |
+|---|---|---|---|
+| [TICKET-002](tickets/TICKET-002-no-internet-dns-failure.md) | Complete loss of internet and DNS resolution due to invalid gateway and resolver configuration | CLI | IP configuration, default gateway, DNS troubleshooting |
+| [TICKET-003](tickets/TICKET-003-internal-web-portal-unreachable.md) | Internal web portal unreachable due to stopped service and firewall drop rule | CLI | Linux services, iptables, port and connectivity checks |
+| [TICKET-004](tickets/TICKET-004-dhcp-apipa-lease-failure.md) | Workstation isolated on an APIPA address due to DHCP client configuration failure | CLI | DHCP, APIPA, IP addressing, NetworkManager |
+| [TICKET-005](tickets/TICKET-005-ssh-key-auth-permissions-failure.md) | SSH key authentication rejected due to overly permissive file permissions | CLI | SSH, StrictModes, Linux file permissions |
+| [TICKET-006](tickets/TICKET-006-hosts-override-port-conflict.md) | Internal intranet portal unreachable due to stale hosts override and port conflict | CLI | Name resolution, ports, Linux networking |
+| [TICKET-012](tickets/TICKET-012-linux-service-ownership-permissions.md) | Linux background service startup failure caused by ownership and directory permissions | CLI | systemd, service accounts, ownership and permissions |
+| [TICKET-013](tickets/TICKET-013-systemd-service-203-exec-failure.md) | Custom systemd daemon failing with status 203/EXEC | CLI | systemd, executable paths, service diagnostics |
+| [TICKET-014](tickets/TICKET-014-linux-deleted-open-file-handle-disk-space.md) | Root partition disk usage remains elevated after deleting a log file held open by a process | CLI | Linux storage, file descriptors, `lsof` |
+| [TICKET-015](tickets/TICKET-015-linux-cron-job-path-failure.md) | Scheduled cron database backup job fails due to restricted environment PATH | CLI | Cron, environment variables, scheduled tasks |
+
+### Remote Access, Email and Collaboration
+
+| Ticket | Incident | Type | Main Skills |
+|---|---|---|---|
+| [TICKET-019](tickets/TICKET-019.md) | Remote IT support and troubleshooting using RDP, VPN and Quick Assist | GUI + CLI | Remote Desktop, firewall rules, connectivity, attended support |
+| [TICKET-020](tickets/TICKET-020.md) | Email synchronization failure in New Outlook for Windows | GUI + CLI | Outlook sync, account credentials, IMAP/SMTP connectivity |
+| [TICKET-022](tickets/TICKET-022.md) | Video conferencing microphone failure in Teams/Zoom | GUI | Windows sound settings, recording devices, microphone privacy and permissions |
+
+### File Sharing and Network Resources
+
+| Ticket | Incident | Type | Main Skills |
+|---|---|---|---|
+| [TICKET-024](tickets/TICKET-024.md) | Network drive disconnection and SMB share verification | GUI + CLI | SMB shares, UNC paths, share permissions, NTFS permissions, PowerShell |
+
+Each ticket report records the incident context, symptoms, investigation, findings, root cause, resolution, verification, and relevant supporting evidence. The method label reflects the tools documented in that ticket.
 
 ---
 
@@ -95,9 +120,7 @@ The following documents provide supporting practical work. They are not addition
 | [Windows Service and Event Viewer Investigation](docs/windows-service-eventviewer-fault.md) | Additional investigation involving Print Spooler, Event Viewer, Service Control Manager, and local name resolution. |
 | [Ticketing and SLA Lab](docs/ticketing-sla-lab.md) | osTicket deployment, Docker configuration, SLA setup, ticket triage, and resolution evidence. |
 
-**Important:** The Windows installation and recovery exercise is retained as a separate technical lab. It is not counted as TICKET-007, which covers NTFS permissions.
-
-The Windows Service and Event Viewer investigation is supplementary technical documentation. Its investigation details should be considered separately from the incident narrative in TICKET-008.
+**Important:** The Windows installation and recovery exercise is retained as a separate technical lab, not counted as one of the 25 incident tickets. The Windows Service and Event Viewer investigation is supplementary documentation and should be considered separately from the incident narrative in TICKET-008.
 
 ---
 
@@ -166,10 +189,12 @@ The exercises follow a structured incident-handling process.
 
 ### Windows Administration
 
-- Windows workstation troubleshooting.
+- Windows workstation and peripheral troubleshooting.
 - Windows services and Event Viewer.
 - NTFS permissions and access control.
-- Disk management and storage diagnostics.
+- User and group management.
+- Windows installation, recovery, and profile troubleshooting.
+- Disk management, power management, and update diagnostics.
 - PowerShell system administration.
 
 ### Linux Administration
@@ -178,15 +203,17 @@ The exercises follow a structured incident-handling process.
 - systemd service management.
 - SSH authentication and permissions.
 - Cron and scheduled tasks.
-- Linux storage and process diagnostics.
+- Linux storage, file descriptors, and process diagnostics.
+- Linux networking and firewall investigation.
 
-### Networking
+### Networking and Remote Support
 
 - TCP/IP troubleshooting.
 - DHCP and DNS.
 - Routing and connectivity.
-- Firewall rules.
-- Network service diagnostics.
+- Firewall rules and remote access.
+- SMB file sharing and UNC paths.
+- RDP, VPN, and Quick Assist support workflows.
 
 ### IT Support Operations
 
@@ -195,6 +222,7 @@ The exercises follow a structured incident-handling process.
 - User communication.
 - Ticket prioritization.
 - SLA workflow management.
+- Workstation onboarding and baseline checks.
 - Technical evidence collection.
 
 ### Automation
@@ -213,10 +241,10 @@ it-support-ticketing/
 ├── README.md
 │
 ├── docs/
-│   ├── workstation-spec-sheet.md
+│   ├── ticketing-sla-lab.md
 │   ├── windows-install-recovery.md
 │   ├── windows-service-eventviewer-fault.md
-│   └── ticketing-sla-lab.md
+│   └── workstation-spec-sheet.md
 │
 ├── tickets/
 │   ├── TICKET-001-slow-computer.md
@@ -233,7 +261,17 @@ it-support-ticketing/
 │   ├── TICKET-012-linux-service-ownership-permissions.md
 │   ├── TICKET-013-systemd-service-203-exec-failure.md
 │   ├── TICKET-014-linux-deleted-open-file-handle-disk-space.md
-│   └── TICKET-015-linux-cron-job-path-failure.md
+│   ├── TICKET-015-linux-cron-job-path-failure.md
+│   ├── TICKET-016.md
+│   ├── TICKET-017.md
+│   ├── TICKET-018.md
+│   ├── TICKET-019.md
+│   ├── TICKET-020.md
+│   ├── TICKET-021.md
+│   ├── TICKET-022.md
+│   ├── TICKET-023.md
+│   ├── TICKET-024.md
+│   └── TICKET-025.md
 │
 ├── templates/
 │   └── ticket-template.md
@@ -249,25 +287,31 @@ it-support-ticketing/
 │   │   └── triage-workflow.svg
 │   │
 │   └── screenshots/
-│       ├── osticket-open-queue.png
-│       ├── osticket-resolved-thread.png
-│       └── ticket and lab evidence images
+│       ├── osTicket evidence
+│       ├── TICKET-001 to TICKET-025 evidence
+│       └── Windows installation and recovery evidence
 │
 └── recovery guide/
     └── user-guides/
 ```
 
+The screenshot entries above summarize the contents of the evidence directory; individual image filenames are maintained there.
+
 ---
 
 ## 10. Project Status
 
-This is an evolving practical IT Support and Systems Administration portfolio.
+The repository now contains **25 documented incident tickets**, covering a broad range of Tier 1 and Tier 2 support scenarios across Windows, Linux, networking, remote access, collaboration, and workstation provisioning.
 
-The 15 existing incident tickets and the separate Windows installation and recovery lab are retained as documented work.
+Supporting work includes:
 
-Additional incidents and practical exercises will be introduced when they demonstrate distinct competencies and can be supported by genuine lab evidence.
+- A separate Windows installation and recovery lab.
+- A self-hosted osTicket ticketing and SLA environment.
+- PowerShell and Bash diagnostic scripts.
+- A documented troubleshooting workflow.
+- Screenshots and other evidence from practical exercises.
 
-The focus is on developing practical troubleshooting ability, professional documentation, technical judgment, and service-desk readiness.
+The project is intended to demonstrate practical troubleshooting ability, professional technical documentation, root-cause analysis, evidence-based verification, and service-desk readiness.
 
 ---
 
