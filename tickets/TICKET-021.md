@@ -24,7 +24,7 @@ Opened **System Properties (`sysdm.cpl`) → Advanced → User Profiles → Sett
 
 - **Result:** All listed profiles report **Type: `Local`** and **Status: `Local`** (`Default Profile`, `Codex...`, `gilbe`, `NSG GILBERT` — 69.4 GB, `WsiAccount`). No `Temporary` or `Backup` profile status is present.
 
-![System Properties User Profiles GUI](../assets/screenshots/ticket-021-user-profiles-gui.jpg)
+![System Properties User Profiles GUI](../assets/screenshots/ticket-021-user-profiles-gui.png)
 
 ---
 
