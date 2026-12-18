@@ -1,10 +1,10 @@
-# TICKET-019: Remote IT Support & Troubleshooting (RDP & VPN Verification)
+# TICKET-019: Remote IT Support & Troubleshooting (RDP, VPN & Quick Assist)
 
 ## Ticket Metadata
 | Field | Value |
 | :--- | :--- |
 | **Ticket ID** | `TICKET-019` |
-| **Category** | Remote Access (RDP & VPN) |
+| **Category** | Remote Access (RDP, VPN & Quick Assist) |
 | **Method** | `GUI + CLI` |
 | **Priority** | High (`Urgent - 2 Hour SLA`) |
 | **Target Host** | `DESKTOP-O0JBDNJ` / `DESKTOP-2V0ER6V` (`Win11-Install-Lab`) |
@@ -13,7 +13,7 @@
 ---
 
 ## 1. Incident Overview & Symptoms
-A remote user (Sales Manager) reported needing urgent IT assistance while off-site, requiring Remote Desktop (`mstsc.exe`) access over TCP/UDP port `3389`. Initial connection attempts encountered network reachability (`DestinationHostUnreachable`) and credential prefix mismatches (`The logon attempt failed`) before authenticating successfully and reaching the remote host certificate verification prompt.
+A remote user (Sales Manager) reported needing urgent IT assistance while off-site, requiring Remote Desktop (`mstsc.exe`) access over TCP/UDP port `3389` as well as attended screen sharing for live collaboration. Initial RDP attempts encountered network reachability (`DestinationHostUnreachable`) and credential prefix mismatches (`The logon attempt failed`) before authenticating successfully and reaching the remote host certificate verification prompt. For user-requested live support without locking the user's screen, **Windows Quick Assist** (`Win + Ctrl + Q`) was also verified after restoring VM internet access via Hyper-V's `Default Switch`.
 
 ---
 
@@ -74,16 +74,37 @@ Resolved three real-world blockers to achieve live remote control:
 
 ---
 
+### Step 5 — Attended Remote Support via Quick Assist (`Win + Ctrl + Q`)
+When an end user needs urgent live assistance without locking their screen (e.g., collaborating on a sales report), **Windows Quick Assist** provides consent-based screen sharing without requiring port `3389` or a VPN.
+
+- **Hyper-V VM Networking Prerequisite:** `Win11-Install-Lab` does not expose a virtual Wi-Fi adapter; it virtualizes the host's network as wired Ethernet. Switched the VM's network adapter to **`Default Switch`** to restore NAT internet access so Quick Assist could reach Microsoft's relay servers.
+- **Security Code Handshake:** Launched Quick Assist (`Win + Ctrl + Q`) → **Help someone** on the technician PC (`NSG-LAPTOP-332V`) and generated a temporary 6-digit security code (`25P0CG`).
+
+![Quick Assist 6-Digit Security Code](../assets/screenshots/ticket-019-quick-assist-code.png)
+
+- **User Consent & Live Control:** Entered the code on the remote machine under **Get help**, approved sharing, and accepted the **Request control** prompt. Verified active full control (`nsengimana g. has control` / `Stop control` active on the toolbar) and opened **`services.msc`** remotely on the target desktop to inspect services live.
+
+![Quick Assist Active Control Session](../assets/screenshots/ticket-019-quick-assist-control.png)
+
+---
+
 ## 3. Common Remote Connectivity Remediation Reference
 - **Check target reachability:** `Test-NetConnection -ComputerName <target-ip> -Port 3389`
 - **Reset a hung/disconnected session:** `qwinsta /server:<target-ip>` followed by `rwinsta <session-id> /server:<target-ip>`
 - **Restart Remote Desktop Services:** `Restart-Service -Name TermService -Force`
 
+### Attended vs. Unattended Remote Support Reference
+| Method | User Consent Required? | Locks User Screen? | Best Use Case |
+| :--- | :--- | :--- | :--- |
+| **RDP (`mstsc.exe` / Port `3389`)** | No (uses `.\user` credentials) | Yes | Unattended admin tasks or when user is away |
+| **Quick Assist (`Win + Ctrl + Q`)** | Yes (6-digit code + **Allow**) | No (shared view) | Urgent live troubleshooting with the user watching |
+| **RDP Shadowing (`mstsc /shadow`)** | Optional (configurable via GPO) | No (shared view) | Internal corporate LAN/domain support |
+
 ---
 
 ## 4. Verification & End-User Closing Update
-- **Technical Verification:** Successfully authenticated as `.\user` via `mstsc.exe` over port `3389`, accepted the `DESKTOP-2V0ER6V` self-signed certificate, and established live remote desktop control.
+- **Technical Verification:** Verified both **unattended RDP** (authenticated as `.\user` via `mstsc.exe` over port `3389`, accepted the `DESKTOP-2V0ER6V` certificate) and **attended Quick Assist** (code `25P0CG`, live control confirmed inside `services.msc`).
 - **Public Reply to User:**
-  - **What happened:** Remote Desktop access to the target workstation was blocked by a combination of dynamic IP addressing and a local account authentication prefix mismatch.
-  - **What I did:** Verified `TermService` and inbound firewall rules for port `3389`, confirmed reachability to the target IPv4 address, authenticated using the explicit local account format (`.\user`), and verified the remote host certificate.
-  - **What comes next:** Remote control is restored and active. For off-site sessions over Tailscale or corporate VPN, connect to the tunnel first and authenticate with the local account prefix.
+  - **What happened:** Remote access required resolving a dynamic IP mismatch and local account prefix for RDP, and configuring internet access via Hyper-V `Default Switch` for Quick Assist.
+  - **What I did:** Verified `TermService` and firewall rules for port `3389`, authenticated to RDP using `.\user`, and established a consent-based Quick Assist session to inspect services live on the target desktop.
+  - **What comes next:** Both remote support methods are verified and ready. Use Quick Assist whenever you need to collaborate live on your screen, or RDP (with VPN/Tailscale off-site) for unattended maintenance.
