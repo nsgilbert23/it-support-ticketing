@@ -25,7 +25,7 @@ Opened **New Outlook for Windows**, navigated to the **View** tab on the top rib
 
 - **Result:** Outlook displayed **`Syncing...`** at the bottom left with no authentication or connection errors, and recent message timestamps (`5:39 PM`, `5:38 PM`) remained current.
 
-![Outlook Sync Status GUI](../assets/screenshots/ticket-020-outlook-sync-status.jpg)
+![Outlook Sync Status GUI](../assets/screenshots/ticket-020-outlook-sync-status.jpeg)
 
 ---
 
