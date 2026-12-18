@@ -43,7 +43,7 @@ Pressed `Win + R`, ran `control keymgr.dll`, and opened **Windows Credentials** 
 
 - **Result:** Verified active `MicrosoftAccount` and `MicrosoftOffice16_Data:live:cid=...` entries under **Generic Credentials** (Modified: `Today`). In production sync failures, removing stale Office/Outlook credential entries forces a clean modern-auth/OAuth token refresh.
 
-![Credential Manager GUI](../assets/screenshots/ticket-020-credential-manager-gui.png)
+![Credential Manager GUI](../assets/screenshots/ticket-020-credential-manager-gui.jpeg)
 
 ---
 
