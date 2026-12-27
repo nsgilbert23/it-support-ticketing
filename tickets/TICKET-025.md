@@ -23,7 +23,19 @@ Provision a standardized Windows 11 workstation (`DESKTOP-KI9L1RU`) for a new em
 
 ### 2. CLI Verification (`PowerShell`)
 Executed a three-point provisioning and security baseline check:
+
 ```powershell
 Get-LocalUser | Select-Object Name, Enabled, PasswordRequired
 Get-LocalGroupMember -Group "Administrators"
 manage-bde -status C:
+```
+
+**Expected / Observed Output:**
+- `Get-LocalUser`: Confirmed `Nsg` and `ITAdmin` are **`Enabled: True`** with `PasswordRequired: True`, while built-in `Administrator`, `DefaultAccount`, `Guest`, and `WDAGUtilityAccount` remain disabled.
+- `Get-LocalGroupMember -Group "Administrators"`: Confirmed expected administrative membership (`Administrator`, `ITAdmin`, and `Nsg` for this lab build).
+- `manage-bde -status C:`: Recorded baseline BitLocker encryption status (`Protection Status` and `Percentage Encrypted`) for the OS volume prior to user handoff.
+
+## Outcome & Verification
+1. Confirmed the `Nsg` account is active, enforces password change on first logon, and appears properly in `lusrmgr.msc` and `Get-LocalUser`.
+2. Verified local `Administrators` membership matches the lab provisioning specification (with Least Privilege noted for production environments).
+3. Completed BitLocker baseline audit on `C:` and documented readiness for workstation handoff.
