@@ -32,6 +32,7 @@ The main project is a simulated IT department for **BrightPath Solutions Ltd.**,
 - [Ticketing and SLA Management](#ticketing-and-sla-management)
 - [Diagnostic Scripts](#diagnostic-scripts)
 - [Supporting Documentation](#supporting-documentation)
+- [osTicket Configuration](#supporting-documentation)
 - [Skills Practised](#skills-practised)
 - [Repository Structure](#repository-structure)
 
@@ -212,6 +213,7 @@ The following documents provide additional practical work beyond the incident re
 
 | Document | Description |
 |---|---|
+| [osTicket Configuration](docs/osticket-configuration.md) | BrightPath helpdesk setup, departments, agents, help topics, custom forms, business hours and email testing. |
 | [Workstation Specification](docs/workstation-spec-sheet.md) | Host hardware and operating-system baseline. |
 | [Windows Installation and Recovery](docs/windows-install-recovery.md) | Windows 11 installation, UEFI/GPT setup and recovery exercises. |
 | [Windows Service and Event Viewer Investigation](docs/windows-service-eventviewer-fault.md) | Windows services, Print Spooler and Event Viewer investigation. |
