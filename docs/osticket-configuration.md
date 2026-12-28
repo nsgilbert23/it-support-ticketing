@@ -103,10 +103,9 @@ appropriate departments with default priorities:
 The custom forms were designed to collect structured information
 before technicians begin troubleshooting.
 
-**Verification note:** The Network & Internet topic initially required
-additional structured-form validation. The Access & Permissions form
-also had an unanswered employee-impact question during testing.
-These items should only be marked complete after final verification.
+**Verification note:** Both Network & Internet and Access & Permissions
+custom forms were subsequently attached and verified. Their required
+fields are documented below.
 
 ### Form Attachment Verification
 - **Access & Permissions (Verified):** Custom form **Access & Permissions Information** is attached, collecting `affected_system` (Required), `problem_start_time` (Optional), `username_work_account` (Required), `error_message` (Optional), and `other_employees_affected` (Required).
