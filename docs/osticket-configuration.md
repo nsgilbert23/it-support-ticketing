@@ -181,7 +181,7 @@ Four active access roles were configured under **Admin Panel → Agents → Role
 | Limited Access | Active | 2026-12-14 | 2026-12-19 19:04 |
 | View only | Active | 2026-12-14 | 2026-12-14 18:07 |
 
-![Roles](../screenshots/Screenshot%202026-12-29%20000111.png)
+![Roles](../assets/screenshots/Screenshot%202026-12-29%20000111.png)
 
 ## 10. Configuration Verification
 
@@ -212,7 +212,7 @@ has been verified.
 - Passwords, API keys and other secrets must not be stored in Git.
 - Configuration changes should be tested before being treated as complete.
 
-## 11. Learning Outcomes
+## 12. Learning Outcomes
 
 This configuration exercise provided practical experience with:
 
